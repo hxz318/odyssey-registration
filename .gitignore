@@ -1,0 +1,17 @@
+# Secrets
+.env
+credentials.json
+client_secret*.json
+
+# Real student data
+data/
+exports/
+*.csv
+*.xlsx
+
+# Local files
+.DS_Store
+node_modules/
+
+# Temporary files
+*.log
