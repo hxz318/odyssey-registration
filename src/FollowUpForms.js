@@ -54,3 +54,39 @@ function testAllFollowUpMatching() {
     });
   });
 }
+
+function updateFollowUpMatchStatuses() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName("FollowUpResponses");
+  const data = sheet.getDataRange().getValues();
+  const headers = getHeaderMap(data[0]);
+  const participants = getParticipants();
+  const submissions = getFollowUpSubmissions();
+  submissions.forEach(submission => {
+    const result = findMatchingParticipant(submission, participants);
+    const row = submission.rowNumber;
+    sheet.getRange(row, headers["match status"] + 1).setValue(result.status);
+    sheet.getRange(row, headers["matched by"] + 1).setValue(result.matchedBy || "");
+    sheet.getRange(row, headers["registration row"] + 1).setValue(result.participant ? result.participant.rowNumber: "");
+  });
+}
+
+function processFollowUpResponses() {
+  updateFollowUpMatchStatuses();
+  updateFollowUpValidationStatuses();
+  updateOverallStatuses();
+}
+
+function updateOverallStatuses() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName("FollowUpResponses");
+  const data = sheet.getDataRange().getValues();
+  const headers = getHeaderMap(data[0]);
+  for (let i = 1; i < data.length; i++) {
+    const row = data[i];
+    const matchStatus = row[headers["match status"]];
+    const validationStatus = row[headers["validation status"]];
+    const overallStatus = getOverallStatus(matchStatus, validationStatus);
+    sheet.getRange(i + 1, headers["overall status"] + 1).setValue(overallStatus);
+  }
+}
