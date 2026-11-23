@@ -21,13 +21,16 @@ function getParticipants() {
       rowNumber: i + 1,
       firstName: normalize(row[headers["first name"]]),
       lastName: normalize(row[headers["last name"]]),
+      dateOfBirth: row[headers["date of birth"]],
+      registrationTimestamp: row[headers["timestamp"]],
       netID: normalize(row[headers["cornell netid"]]),
+      cornellEmail:
+        normalize(row[headers["cornell netid"]]) &&
+        normalize(row[headers["cornell netid"]]) !== "n/a" ? normalize(row[headers["cornell netid"]]) + "@cornell.edu": "",
       studentID: normalize(row[headers["7 digit student id number"]]),
-      emails: [
-        normalize(row[headers["email address"]]),
-        normalize(row[headers["alternate email address"]]),
-        normalize(row[headers["primary email address (netid@cornell.edu type preferred)"]])
-      ].filter(email => email !== "")
+      registrationEmail: normalize(row[headers["email address"]]),
+      alternateEmail: normalize(row[headers["alternate email address"]]),
+      primaryEmail: normalize(row[headers["primary email address (netid@cornell.edu type preferred)"]]),
     });
   }
   

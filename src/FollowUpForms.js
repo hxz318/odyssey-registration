@@ -1,14 +1,17 @@
 function inspectFollowUpSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName("FollowUpResponses");
+
   if (!sheet) {
     throw new Error("Could not find FollowUpResponses sheet");
   }
+
   const data = sheet.getDataRange().getValues();
   if (data.length === 0) {
     Logger.log("FollowUpResponses is empty");
     return;
   }
+
   const headers = data[0];
   Logger.log("Follow-up headers:");
   headers.forEach((header, index) => {Logger.log(`${index}: ${header}`)});
@@ -18,13 +21,16 @@ function inspectFollowUpSheet() {
 function getFollowUpSubmissions() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName("FollowUpResponses");
+
   if (!sheet) {
     throw new Error("Could not find FollowUpResponses sheet");
   }
+
   const data = sheet.getDataRange().getValues();
   if (data.length < 2) {
     return [];
   }
+
   const headers = getHeaderMap(data[0]);
   const submissions = [];
   for (let i = 1; i < data.length; i++) {
@@ -34,6 +40,8 @@ function getFollowUpSubmissions() {
       firstName: normalize(row[headers["first name"]]),
       lastName: normalize(row[headers["last name"]]),
       email: normalize(row[headers["email"]]),
+      dateOfBirth: row[headers["date of birth"]],
+      dateSigned: row[headers["date signed"]],
       netID: "",
       studentID: ""
     });
@@ -75,6 +83,7 @@ function processFollowUpResponses() {
   updateFollowUpMatchStatuses();
   updateFollowUpValidationStatuses();
   updateOverallStatuses();
+  updateRegistrationFollowUpStatuses();
 }
 
 function updateOverallStatuses() {
@@ -82,6 +91,7 @@ function updateOverallStatuses() {
   const sheet = ss.getSheetByName("FollowUpResponses");
   const data = sheet.getDataRange().getValues();
   const headers = getHeaderMap(data[0]);
+
   for (let i = 1; i < data.length; i++) {
     const row = data[i];
     const matchStatus = row[headers["match status"]];

@@ -1,3 +1,16 @@
+function sameDate(date1, date2) {
+  if (!date1 || !date2) return false;
+
+  const d1 = new Date(date1);
+  const d2 = new Date(date2);
+
+  return (
+    d1.getFullYear() === d2.getFullYear() &&
+    d1.getMonth() === d2.getMonth() &&
+    d1.getDate() === d2.getDate()
+  );
+}
+
 function findMatchingParticipant(submission, participants) {
   const firstName = normalize(submission.firstName);
   const lastName = normalize(submission.lastName);
@@ -28,12 +41,62 @@ function findMatchingParticipant(submission, participants) {
   }
 
   if (email) {
-    const matches = participants.filter(p => p.emails.includes(email));
-    if (matches.length === 1) {
+    const match = participants.find(p => p.cornellEmail === email);
+    if (match) {
       return {
         status: "MATCHED",
-        participant: matches[0],
-        matchedBy: "EMAIL"
+        participant: match,
+        matchedBy: "CORNELL_EMAIL"
+      };
+    }
+  }
+
+  if (email) {
+    const match = participants.find(p => p.registrationEmail === email);
+    if (match) {
+      return {
+        status: "MATCHED",
+        participant: match,
+        matchedBy: "REGISTRATION_EMAIL"
+      };
+    }
+  }
+
+  if (email) {
+    const match = participants.find(p => p.primaryEmail === email);
+    if (match) {
+      return {
+        status: "MATCHED",
+        participant: match,
+        matchedBy: "PRIMARY_EMAIL"
+      };
+    }
+  }
+
+  if (email) {
+    const match = participants.find(p => p.alternateEmail === email);
+    if (match) {
+      return {
+        status: "NEEDS_REVIEW",
+        participant: match,
+        matchedBy: "ALTERNATE_EMAIL"
+      };
+    }
+  }
+
+  if (submission.dateOfBirth) {
+    const dobMatches = participants.filter(p => {
+      return (
+        p.firstName === firstName &&
+        p.lastName === lastName &&
+        sameDate(p.dateOfBirth, submission.dateOfBirth)
+      );
+    });
+    if (dobMatches.length === 1) {
+      return {
+        status: "NEEDS_REVIEW",
+        participant: dobMatches[0],
+        matchedBy: "NAME_DOB"
       };
     }
   }
@@ -62,13 +125,13 @@ function findMatchingParticipant(submission, participants) {
 function testMatching() {
   const participants = getParticipants();
   const testSubmission = {
-    firstName: "a",
-    lastName: "b",
-    email: "ab@gmail.com",
+    firstName: "Sam",
+    lastName: "Lee",
+    email: "different@gmail.com",
+    dateOfBirth: new Date(2007, 8, 29),
     netID: "",
     studentID: ""
   };
-  const result =
-    findMatchingParticipant(testSubmission, participants);
+  const result = findMatchingParticipant(testSubmission, participants);
   Logger.log(result);
 }
