@@ -23,7 +23,7 @@ function validateFollowUpSubmission(submission, participant) {
       issues.push("Date signed is before registration");
     }
   }
-  
+
   const today = new Date();
   if (submission.dateOfBirth) {
     const dob = new Date(submission.dateOfBirth);
@@ -68,7 +68,7 @@ function updateFollowUpValidationStatuses() {
 
 function getOverallStatus(matchStatus, validationStatus) {
   if (matchStatus === "NO_MATCH") {
-    return "NEEDS_REVIEW";
+    return "NO_REGISTRATION";
   }
   if (matchStatus === "NEEDS_REVIEW") {
     return "NEEDS_REVIEW";

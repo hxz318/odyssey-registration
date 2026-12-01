@@ -1,0 +1,28 @@
+{
+  "name": "odyssey-registration",
+  "version": "1.0.0",
+  "description": "Backend automation system for Cornell Outdoor Odyssey registration and trip management.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hxz318/odyssey-registration.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/hxz318/odyssey-registration/issues"
+  },
+  "homepage": "https://github.com/hxz318/odyssey-registration#readme",
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}
